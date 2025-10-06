@@ -75,3 +75,23 @@
         </div>
         
     </center>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // API Key Anda
+        const API_KEY = '77af03ba141647b3a0811231250610'; 
+
+        function getWeatherData() {
+            const kota = document.getElementById('kotaInput').value;
+            const lokasiElement = document.getElementById('lokasiTerkini');
+            const detailElement = document.getElementById('infoDetail');
+
+            if (!kota) {
+                lokasiElement.innerHTML = "Lokasi: (Kosong)";
+                detailElement.innerHTML = "<p>Mohon masukkan nama daerah.</p>";
+                return; 
+            }
+
+            const url = `http://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${kota}&aqi=no`;
+
+            lokasiElement.innerHTML = `Mencari untuk: ${kota}...`;
+            detailElement.innerHTML = "";
